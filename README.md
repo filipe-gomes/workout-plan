@@ -27,7 +27,7 @@ The whole plan is in [`js/plan.js`](js/plan.js): exercises, cues, starting weigh
 
 ## Deploying
 
-GitHub Pages serves this repo's `main` branch from the root folder (**Settings → Pages → Deploy from a branch**). Every push to `main` goes live within a minute or two. The `.nojekyll` file tells Pages to serve the files exactly as they are.
+GitHub Actions publishes the site on every push to `main` (see `.github/workflows/pages.yml`), and **Settings → Pages → Source** is set to **GitHub Actions**. A push goes live within a minute or two.
 
 When you change any of the site's files, bump `VERSION` in `sw.js` so phones pick up the new files.
 
