@@ -19,25 +19,24 @@ A phone-first log for an 8-week strength program. It shows each workout by week 
 
 Everything you log is saved in your browser's local storage on that device. Nothing is sent to a server. Use **Export backup** in the Guide tab to save a JSON file, and **Import backup** to restore it on another device.
 
-The site has no names or personal details in it, and `robots.txt` plus a `noindex` tag keep it out of search engines. Anyone with the link can still open the page itself.
+The site has no names or personal details in it, and a `noindex` tag asks search engines not to list it. Anyone with the link can still open the page itself.
 
 ## Changing the program
 
-The whole plan is in [`site/js/plan.js`](site/js/plan.js): exercises, cues, starting weights, and the sets and reps for each week. Edit it and push to `main`.
+The whole plan is in [`js/plan.js`](js/plan.js): exercises, cues, starting weights, and the sets and reps for each week. Edit it and push to `main`.
 
 ## Deploying
 
-The workflow at `.github/workflows/pages.yml` publishes the `site/` folder to GitHub Pages on every push to `main`. Pages is set to deploy from GitHub Actions under **Settings → Pages → Build and deployment**.
+GitHub Pages serves this repo's `main` branch from the root folder (**Settings → Pages → Deploy from a branch**). Every push to `main` goes live within a minute or two. The `.nojekyll` file tells Pages to serve the files exactly as they are.
 
-When you change any file in `site/`, bump `VERSION` in `site/sw.js` so phones pick up the new files.
+When you change any of the site's files, bump `VERSION` in `sw.js` so phones pick up the new files.
 
 ## Run it locally
 
 ```sh
-cd site
 python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
 
-Fonts: Big Shoulders Display and Atkinson Hyperlegible Next, both under the SIL Open Font License (see `site/fonts/`).
+Fonts: Big Shoulders Display and Atkinson Hyperlegible Next, both under the SIL Open Font License (see `fonts/`).

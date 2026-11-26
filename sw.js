@@ -1,5 +1,5 @@
 // Keeps the tracker working offline in the gym. Bump VERSION when files change.
-const VERSION = 'wt-2026-11-25-1';
+const VERSION = 'wt-2026-11-26-1';
 const FILES = [
   './',
   './index.html',
