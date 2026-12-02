@@ -205,3 +205,34 @@ export function allExercisesInOrder() {
   }
   return out;
 }
+
+// Search terms for each exercise's "Find a video demo" link (YouTube search, opens online).
+export const VIDEO_SEARCH = {
+  'mb-x-slam': 'medicine ball diagonal slam exercise',
+  'slider-climber': 'slider mountain climber single leg',
+  'bench': 'barbell bench press form',
+  'goblet-reverse-lunge': 'kettlebell goblet reverse lunge slider',
+  'kb-row': 'kettlebell bench supported one arm row',
+  'db-rdl': 'dumbbell romanian deadlift form',
+  'hammer-curl': 'dumbbell hammer curl form',
+  'dead-bug': 'dead bug exercise form',
+  'kb-swing': 'kettlebell swing hardstyle form',
+  'quarter-getup': 'kettlebell quarter get up',
+  'landmine-press': 'half kneeling landmine press',
+  'slider-ham-curl': 'slider hamstring curl',
+  'chin-up': 'band assisted chin up',
+  'landmine-lateral-lunge': 'landmine lateral lunge',
+  'kb-skull-crusher': 'kettlebell skull crusher lying',
+  'bear-plank': 'bear plank dumbbell pull through',
+  'mb-chest-pass': 'medicine ball chest pass against wall',
+  'body-saw': 'slider body saw exercise',
+  'goblet-split-squat': 'front foot elevated goblet split squat',
+  'slider-ham-curl-1leg': 'slider hamstring curl single leg eccentric',
+  'push-up': 'push up proper form',
+  'incline-db-press': 'incline dumbbell press neutral grip',
+  'cs-db-row': 'chest supported dumbbell row incline bench',
+  'cable-fly': 'cable chest fly form',
+  'band-pull-apart': 'band pull apart form',
+  'db-curl': 'dumbbell bicep curl form',
+  'rope-pushdown': 'rope triceps pushdown form',
+};

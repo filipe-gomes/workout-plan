@@ -469,3 +469,47 @@ p { margin: 0 0 10px; }
   .disc { border: 2px solid CanvasText; }
   .set[aria-pressed="true"], .punch { border: 2px solid Highlight; }
 }
+
+/* ---------- exercise demos ---------- */
+.demo {
+  position: relative; margin: 2px 0 10px; max-width: 26rem;
+  background: var(--chalk); border: 1.5px solid var(--rule); border-radius: 14px; overflow: hidden;
+}
+.demo-svg { display: block; width: 100%; height: auto; }
+.demo-svg line, .demo-svg polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.demo-svg .b-near { stroke: var(--iron); }
+.demo-svg .b-far { stroke: color-mix(in srgb, var(--iron) 38%, var(--chalk)); }
+.demo-svg .b-leg { stroke-width: 8; }
+.demo-svg .b-arm { stroke-width: 6.5; }
+.demo-svg .b-torso { stroke-width: 12; }
+.demo-svg .b-shoulders, .demo-svg .b-hips { stroke-width: 8; }
+.demo-svg .b-head { fill: var(--iron); }
+.demo-svg .g-floor { stroke: var(--rule); stroke-width: 2.5; }
+.demo-svg .g-mat { fill: color-mix(in srgb, var(--rule) 55%, transparent); }
+.demo-svg .g-shadow { fill: color-mix(in srgb, var(--graphite) 28%, transparent); }
+.demo-svg .g-frame { stroke: color-mix(in srgb, var(--graphite) 55%, var(--chalk)); stroke-width: 3; }
+.demo-svg .g-pad { fill: color-mix(in srgb, var(--graphite) 30%, var(--chalk)); }
+.demo-svg .g-pad-line { stroke: color-mix(in srgb, var(--graphite) 30%, var(--chalk)); stroke-width: 10; }
+.demo-svg .g-wall { stroke: var(--rule); stroke-width: 5; }
+.demo-svg .g-plate { fill: var(--plate, var(--plate-b)); }
+.demo-svg .g-plate-edge { stroke: var(--plate, var(--plate-b)); stroke-width: 7; }
+.demo-svg .g-hub { fill: var(--chalk); }
+.demo-svg .g-iron { fill: var(--graphite); }
+.demo-svg .g-bar { stroke: var(--graphite); stroke-width: 3.5; }
+.demo-svg .g-db-head { stroke: var(--graphite); stroke-width: 9; stroke-linecap: butt; }
+.demo-svg .g-ball { fill: var(--plate, var(--plate-b)); }
+.demo-svg .g-seam { fill: none; stroke: var(--chalk); stroke-width: 1.5; opacity: 0.8; }
+.demo-svg .g-slider { fill: var(--plate, var(--plate-b)); }
+.demo-svg .g-band { stroke: var(--plate, var(--plate-b)); stroke-width: 3; }
+.demo-svg .g-cable { stroke: var(--graphite); stroke-width: 1.5; }
+.demo-svg .g-rope { stroke: var(--plate, var(--plate-b)); stroke-width: 3.5; }
+.demo-btn { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.demo-state {
+  position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+.demo-state svg { width: 14px; height: 14px; fill: var(--iron); stroke: var(--iron); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.demo.paused .demo-state { background: var(--iron); }
+.demo.paused .demo-state svg { fill: var(--sheet); stroke: var(--sheet); }
+.video-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--link); font-weight: 700; font-size: 0.9375rem; text-underline-offset: 3px; }
+.video-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }

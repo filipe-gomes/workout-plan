@@ -1,6 +1,8 @@
-import { BLOCKS, WEEKS, DAYS, WEEK_NOTES, EXERCISES, workoutFor, blockFor, allExercisesInOrder } from './plan.js';
+import { BLOCKS, WEEKS, DAYS, WEEK_NOTES, EXERCISES, VIDEO_SEARCH, workoutFor, blockFor, allExercisesInOrder } from './plan.js';
 import * as S from './store.js';
 import { lineChart, sparkline } from './chart.js';
+import { mountDemo } from './anim.js';
+import { MOVES } from './moves.js';
 
 const view = document.getElementById('view');
 const tabbar = document.querySelector('.tabbar');
@@ -25,6 +27,10 @@ const esc = (s) =>
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 const fmtDate = (iso) => dateFmt.format(new Date(iso));
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const videoLink = (ex) =>
+  `<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(VIDEO_SEARCH[ex] ?? EXERCISES[ex].name)}" target="_blank" rel="noopener noreferrer">` +
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></svg>` +
+  `Find a video demo on YouTube<span class="sr-only"> (opens in a new tab)</span></a>`;
 
 /* ---------- feedback ---------- */
 
@@ -157,9 +163,11 @@ function moveView(row, w, session) {
       ${loadBadge(row.ex, value, ui.bumped.has(row.ex))}
     </button>
     <div class="move-notes" id="${notesId}" ${open ? '' : 'hidden'}>
+      ${open && MOVES[row.ex] ? `<div class="demo" data-demo="${row.ex}"></div>` : ''}
       ${row.note ? `<p class="note-week">${esc(row.note)}</p>` : ''}
       <p>${esc(ex.cue)}</p>
       ${ex.swap ? `<p class="swap">${esc(ex.swap)}</p>` : ''}
+      <p>${videoLink(row.ex)}</p>
       ${sug != null ? `<p class="suggest-row"><button class="btn btn-small" data-action="use-suggest" data-ex="${row.ex}" data-key="use-${row.ex}">Make ${esc(S.formatLoad(row.ex, sug))} my working weight</button></p>` : ''}
     </div>
     ${entry ? loggerView(row, entry) : ''}
@@ -413,10 +421,14 @@ function detailView(exId) {
         .map((c) => `<li><span class="change-date">${fmtDate(c.at)}</span><span class="change-val">${c.from == null ? '' : `${esc(S.formatLoad(exId, c.from))} → `}${esc(S.formatLoad(exId, c.to))}</span></li>`)
         .join('')}</ul>` : ''}
     </section>
-    <section class="panel" aria-labelledby="t-h"><h2 id="t-h">How to do it</h2><p>${esc(ex.cue)}</p>${ex.swap ? `<p class="swap">${esc(ex.swap)}</p>` : ''}</section>`;
+    <section class="panel" aria-labelledby="t-h"><h2 id="t-h">How to do it</h2>${MOVES[exId] ? `<div class="demo" data-demo="${exId}"></div>` : ''}<p>${esc(ex.cue)}</p>${ex.swap ? `<p class="swap">${esc(ex.swap)}</p>` : ''}<p>${videoLink(exId)}</p></section>`;
 }
 
 function drawCharts() {
+  for (const node of view.querySelectorAll('[data-demo]')) {
+    const rig = MOVES[node.dataset.demo];
+    if (rig) mountDemo(node, rig, EXERCISES[node.dataset.demo].name.toLowerCase());
+  }
   for (const node of view.querySelectorAll('[data-spark]')) {
     const ex = node.dataset.spark;
     const values = S.historyFor(ex).map((h) => h.weight).filter((v) => typeof v === 'number');
