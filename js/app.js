@@ -691,5 +691,21 @@ window.addEventListener('resize', () => {
 route();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // When a new version of the site takes over, reload once so it shows right away.
+  // Everything logged is already saved, so nothing is lost; if a weight is being typed, wait for that first.
+  const wasControlled = !!navigator.serviceWorker.controller;
+  const reloadWhenFree = () => {
+    if (document.activeElement?.matches?.('input, textarea, select')) {
+      setTimeout(reloadWhenFree, 1500);
+      return;
+    }
+    location.reload();
+  };
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!wasControlled || reloading) return;
+    reloading = true;
+    reloadWhenFree();
+  });
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
