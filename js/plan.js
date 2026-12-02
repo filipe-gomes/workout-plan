@@ -4,9 +4,6 @@
 // a few moves progressed, more chest and arm work.
 // Day 3 is optional extra chest and arm work.
 
-// Default date of Week 1, Day 1. Can be changed in the Guide tab.
-export const DEFAULT_START = '2026-11-04';
-
 // How each kind of load is shown and stepped up.
 export const LOADS = {
   bar:       { unit: 'lb', step: 5 },

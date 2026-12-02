@@ -1,5 +1,5 @@
 // Keeps the tracker working offline in the gym. Bump VERSION when files change.
-const VERSION = 'wt-2026-11-26-1';
+const VERSION = 'wt-2026-12-02-1';
 const FILES = [
   './',
   './index.html',
@@ -19,7 +19,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES)));
+  // cache: 'reload' skips the browser's HTTP cache so an update always gets fresh files.
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 

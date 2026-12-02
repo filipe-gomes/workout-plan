@@ -11,7 +11,7 @@ A phone-first log for an 8-week strength program. It shows each workout by week 
 ## Using it
 
 1. Open the site on your phone and add it to your home screen. It works offline once it has loaded.
-2. **Workout tab:** pick the week and day, tap **Start workout**, check off each set, and use − / + to change the weight. Tap **Finish workout** to save. If you lifted heavier than your working weight, you can save the new weight in one tap.
+2. **Workout tab:** opens on whatever comes after your last logged workout (tap any week or day to jump elsewhere). Tap **Start workout**, check off each set, and use − / + to change the weight. Tap **Finish workout** to save. If you lifted heavier than your working weight, you can save the new weight in one tap.
 3. **Progress tab:** shows which workouts you've done, your current working weights and a chart for each lift.
 4. **Guide tab:** covers progression rules, backups, and **Copy update for Claude**, which copies a plain-text summary you can paste into a chat to update the spreadsheet version of the plan.
 

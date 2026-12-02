@@ -1,12 +1,11 @@
 // Everything the app remembers lives here, saved in this browser's localStorage.
-import { EXERCISES, LOADS, DEFAULT_START, DAYS, workoutFor, allExercisesInOrder } from './plan.js';
+import { EXERCISES, LOADS, WEEKS, DAYS, workoutFor, allExercisesInOrder } from './plan.js';
 
 const KEY = 'workout-tracker:v1';
 
 function empty() {
   return {
     version: 1,
-    startDate: DEFAULT_START,
     working: {},     // exId -> { value, at }
     changes: [],     // { at, ex, from, to }
     sessions: [],    // finished workouts
@@ -143,27 +142,24 @@ export function changesFor(ex) {
 
 /* ---------- schedule ---------- */
 
-export function setStartDate(iso) {
-  state.startDate = iso;
-  persist();
-}
-
-export function calendarWeek(date = new Date()) {
-  const start = new Date(`${state.startDate}T00:00:00`);
-  const days = Math.floor((date - start) / 86400000);
-  return Math.max(1, Math.min(8, Math.floor(days / 7) + 1));
-}
-
 export function sessionFor(week, day) {
   return [...state.sessions].reverse().find((s) => s.week === week && s.day === day) || null;
 }
 
+const LAST_WEEK = WEEKS.at(-1);
+
+// The workout to open on: one in progress, else whatever comes after the most
+// recently logged workout. Day 3 is optional, so it's only part of the order
+// once you've logged a Day 3 at least once.
 export function nextWorkout() {
   if (state.active) return { week: state.active.week, day: state.active.day };
-  const week = calendarWeek();
-  for (const d of [1, 2]) if (!sessionFor(week, d)) return { week, day: d };
-  if (!sessionFor(week, 3)) return { week, day: 3 };
-  return week < 8 ? { week: week + 1, day: 1 } : { week, day: 1 };
+  if (!state.sessions.length) return { week: 1, day: 1 };
+  const last = state.sessions.reduce((a, b) => ((b.finishedAt || '') > (a.finishedAt || '') ? b : a));
+  const doesDay3 = state.sessions.some((s) => s.day === 3);
+  if (last.day === 1) return { week: last.week, day: 2 };
+  if (last.day === 2 && doesDay3) return { week: last.week, day: 3 };
+  if (last.week < LAST_WEEK) return { week: last.week + 1, day: 1 };
+  return { week: last.week, day: last.day }; // plan finished: show the last workout
 }
 
 /* ---------- sessions ---------- */
@@ -271,7 +267,6 @@ export function importData(text) {
   const base = empty();
   state = {
     ...base,
-    startDate: typeof d.startDate === 'string' ? d.startDate : base.startDate,
     working: d.working && typeof d.working === 'object' ? d.working : {},
     changes: Array.isArray(d.changes) ? d.changes : [],
     sessions: d.sessions,

@@ -369,6 +369,7 @@ p { margin: 0 0 10px; }
   background: var(--iron); color: var(--sheet); font: 700 1rem/1 var(--display);
 }
 .hole { display: block; height: 38px; border-radius: 9px; border: 1.5px dashed var(--rule); }
+.hole.next { border: 2px solid var(--iron); }
 .board-key { font-size: 0.8125rem; color: var(--graphite); margin-top: 8px; }
 
 .lifts, .changes {

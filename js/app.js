@@ -323,7 +323,7 @@ function deltaText(ex) {
 
 function progressView() {
   const st = S.getState();
-  const nowWeek = S.calendarWeek();
+  const next = S.nextWorkout();
   const lifts = allExercisesInOrder().filter(S.hasLoad);
   const ups = st.changes.filter((c) => c.from != null && S.compare(c.ex, c.to, c.from) > 0).length;
   const recent = [...st.changes].reverse().slice(0, 8);
@@ -336,13 +336,14 @@ function progressView() {
       <table class="board">
         <thead><tr><th scope="col"><span class="sr-only">Week</span></th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th></tr></thead>
         <tbody>${WEEKS.map(
-          (n) => `<tr class="${n === nowWeek ? 'now' : ''}${n === 5 ? ' block-start' : ''}"><th scope="row">Week ${n}</th>${DAYS.map((d) => {
+          (n) => `<tr class="${n === next.week ? 'now' : ''}${n === 5 ? ' block-start' : ''}"><th scope="row">Week ${n}</th>${DAYS.map((d) => {
             const s = S.sessionFor(n, d);
-            return `<td>${s ? `<span class="punch">${fmtDate(s.finishedAt)}</span>` : `<span class="hole"><span class="sr-only">Not done</span></span>`}</td>`;
+            const isNext = n === next.week && d === next.day;
+            return `<td>${s ? `<span class="punch">${fmtDate(s.finishedAt)}</span>` : `<span class="hole${isNext ? ' next' : ''}"><span class="sr-only">${isNext ? 'Up next' : 'Not done'}</span></span>`}</td>`;
           }).join('')}</tr>`,
         ).join('')}</tbody>
       </table>
-      <p class="board-key">Weeks 1–4: Foundations 3. Weeks 5–8: next block.${nowWeek ? ` This is Week ${nowWeek}.` : ''}</p>
+      <p class="board-key">Weeks 1–4: Foundations 3. Weeks 5–8: next block. Up next: Week ${next.week}, Day ${next.day}.</p>
     </section>
     <section class="panel" aria-labelledby="lifts-h">
       <h2 id="lifts-h">Working weights</h2>
@@ -473,8 +474,7 @@ function guideView() {
     </section>
     <section class="panel"><h2>Your data</h2>
       <p>Your workouts are saved in this browser on this device. Nothing is sent anywhere. Export a backup now and then, and use it to move to a new phone.</p>
-      <label class="field"><span>Week 1 started on</span>
-        <input type="date" value="${esc(st.startDate)}" data-action="start-date" data-key="start-date"></label>
+      <p>The tracker opens on whatever comes after your last logged workout. Tap any week or day to jump somewhere else.</p>
       <div class="data-actions">
         <button class="btn btn-primary" data-action="copy" data-key="copy">Copy update for Claude</button>
         <p class="hint">Copies your working weights and recent workouts as text. Paste it into your chat with Claude to update your sheet.</p>
@@ -646,10 +646,6 @@ view.addEventListener('change', async (e) => {
       return;
     }
     S.setEntryWeight(t.dataset.ex, v);
-  } else if (t.dataset.action === 'start-date' && t.value) {
-    S.setStartDate(t.value);
-    ui.week = null;
-    announce('Start date saved.');
   } else if (t.id === 'import-file' && t.files?.[0]) {
     const text = await t.files[0].text();
     const ok = await confirmDialog({
@@ -680,7 +676,6 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(drawCharts, 150);
 });
 
-if (!S.getState().startDate) S.setStartDate('2026-11-04');
 route();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
